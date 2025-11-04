@@ -1,0 +1,27 @@
+services:
+  client:
+    build: client/
+    networks:
+      - client-server-net
+    environment:
+      REQUEST_TIMEOUT: 5
+      REQUEST_ADDRESS: http://server:8080
+      REQUEST_ENDPOINT: /create
+
+  server:
+    build: server/
+    networks:
+      - client-server-net
+    environment:
+      SERVER_ADDRESS: :8080
+      SERVER_ENDPOINT: /create
+      SERVER_FILE_PATH: /data/
+    volumes:
+      - server-volume:/data/
+
+networks:
+  client-server-net:
+    driver: bridge
+
+volumes:
+  server-volume:
